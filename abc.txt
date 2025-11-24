@@ -1,0 +1,78 @@
+MACKO-SpMV（GPU MODE）：
+针对 30–90% 非结构化稀疏
+RTX 3090/4090 上加速 1.2–1.5x + 内存压缩 1.5x
+超越 cuBLAS / cuSPARSE / Sputnik
+4. 训练策略
+Reasoning Data 注入时机：Mid-training > Pre/Post（COLM 研究）
+RL + Reasoning：易强化已有知识，非泛化
+Virtual Width Networks（ByteDance）：提出新扩展维度（虚拟宽度）
+DoPE（Denoising Rotary Position Embeddings）：提升长上下文稳定性
+5. 确定性与评估
+非确定性治理：
+推荐：固定随机种子、硬件配置、数值精度
+稳定配置：temp=0.01, presence_penalty=2.0, top_p=0.95, top_k=50, seed=42
+幻觉抑制：
+Eleuther 提出 Value-of-Information 检查层：基于 logit 置信度动态作答，幻觉 ↓20%
+新基准：
+EDIT-Bench：真实代码修改任务，仅 1/40 模型 >60% pass@1
+AMO-Bench（IMO 级数学）：Kimi K2 Thinking 领先
+
+
+四、开发者工具（Developer Tools）
+Antigravity IDE（Google）
+基于 Gemini 3 Pro 的 Agentic IDE
+功能：自动任务编排（编辑器/终端/浏览器）、UI 测试子代理、回放、人机协同验证
+默认调用栈：Gemini 3 Pro（推理）＋ Gemini 2.5 Computer Use（执行）＋ Nano Banana（图像）
+下载：https://antigravity.google/download
+系统要求：macOS ≥12（Monterey，仅 Apple Silicon）、Windows 10 64-bit、Linux（glibc ≥2.28）
+MCP（Model Context Protocol）
+2025-11-25 冻结 RC，含 17 SEPs
+目标：将 REST API 包装为 LLM 友好的“UI 层”
+采用者：LM Studio、Runlayer、Windsurf、Timescale Agentic Postgres
+Runlayer
+定位：“Okta for MCP servers”
+提供对 18,000+ MCP 工具的安全访问治理
+客户：Gusto、Opendoor；融资：$11M 种子轮（Khosla + Felicis）
+其他工具
+Gradio 6：更快、更轻、更可定制（11/21 发布）
+Mimir：开源 Graph-RAG（MIT），支持多智能体编排、Minecraft 管理
+vero-eval：RAG/Agent 调试工具
+Ploke：Rust 专用 TUI，支持 AST 解析、语义搜索，接入 OpenRouter
+MemMachine Playground（HF Spaces）：支持 GPT-5/Claude 4.5/Gemini 3 + 持久记忆
+
+
+五、新闻事件（News Events）
+PyTorch 2.9 正式发布：
+默认编译器升级为 TorchInductor v2
+BERT-Large A100 训练提速 18%
+新增原生 float8_e4m3/e5m2 类型
+支持 Python 3.13，弃用 3.8
+DeepSeek 开源 lplb：新语言模型性能基准，聚焦编程与推理
+Timescale 推出 Agentic Postgres：首个原生支持智能体实验的数据库
+Google DeepMind WeatherNext 2：天气预测比前代快 8 倍，已集成至 Search、Maps、Pixel
+Azure AI Model Catalog 异常：短暂上线 11,361 模型（多为未审核 HF 模型），后回滚至 125
+Mozilla AI Sidebar：隐藏本地模型选项（需手动修改 about:config）
+
+
+六、社区动态（Community Highlights）
+越狱攻防升级：
+图像注入越狱（Grok/Gemini 均受影响）
+CAPTCHA 自动破解（Gemini 成功率 >50%）
+BASI Jailbreaking 社区活跃，共享 special-token 绕过技巧
+本地部署拥护者增多：Cloudflare 宕机期间，本地 LLM 成“救命稻草”
+命名热议：Nano Banana Pro 引发社区调侃，但图像质量广受好评
+
+
+七、行业与投融资（Funding & Business）
+Anthropic：获 Microsoft（$5B） + NVIDIA（$10B） 战略投资，Claude 登陆 Azure/Foundry
+Sakana AI：完成 ¥20B（≈$135M）B 轮，估值 $2.63B；聚焦“资源受限”AI，落地金融/国防/工业
+Luma AI + Humain：$900M Series C，共建 2 GW Project Halo 超算
+Runlayer：$11M 种子轮（Khosla + Felicis），MCP 工具治理
+Perplexity：
+获 GSA 政府合同（首个主要 AI 厂商）
+与 PayPal 合作 agentic 购物
+Comet 智能体浏览器上线 Android（iOS 即将推出）、
+xAI：宣布与沙特（KSA）合作，全国部署 Grok + 新建 GPU 数据中心
+TruthAGI.ai：作为多模型网关上线，集成 Aletheion Guard 安全层（防越狱/幻觉/滥用）
+Peter Thiel：清仓 AI 股票，引发市场对 AI 泡沫担忧
+“Neolabs” 热潮：前大模型研究员成立 pre-revenue 公司，获十亿美元级种子轮
